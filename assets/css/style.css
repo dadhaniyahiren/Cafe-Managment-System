@@ -1,0 +1,888 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@200;300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+:root {
+    /* Exclusive Dark Mode Variables - Luxury Dark */
+    --bg-primary: #0c0c0c;
+    --bg-secondary: #121212;
+    --bg-sidebar: #080808;
+    --sidebar-text: #777777;
+    --sidebar-active-text: #ffffff;
+    --sidebar-active-bg: #8c765c;
+    --primary-color: #8c765c;
+    --primary-hover: #ffffff;
+    --text-primary: #f5f5f7;
+    --text-secondary: #888888;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --card-bg: #121212;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    --input-bg: #181818;
+    --input-border: rgba(255, 255, 255, 0.12);
+    --input-focus-border: #8c765c;
+    --border-radius: 0px; /* Sharp premium rectangles */
+    --transition-speed: 0.3s;
+}
+
+#theme-toggle {
+    display: none !important;
+}
+
+h1, h2, h3, h4, .display-large {
+    font-family: 'Bebas Neue', sans-serif !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    overflow-x: hidden;
+}
+
+/* Page Layout Structure */
+#wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+}
+
+/* Sidebar Styling */
+#sidebar {
+    min-width: 260px;
+    max-width: 260px;
+    background-color: var(--bg-sidebar);
+    color: var(--sidebar-text);
+    transition: all var(--transition-speed);
+    min-height: 100vh;
+    z-index: 1000;
+}
+
+#sidebar .sidebar-header {
+    padding: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#sidebar .sidebar-logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+#sidebar ul.components {
+    padding: 20px 0;
+}
+
+#sidebar ul li {
+    padding: 2px 15px;
+}
+
+#sidebar ul li a {
+    padding: 12px 15px;
+    font-size: 0.95rem;
+    color: var(--sidebar-text);
+    display: block;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+#sidebar ul li a i {
+    margin-right: 12px;
+    width: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+#sidebar ul li a:hover {
+    color: var(--sidebar-active-text);
+    background: var(--sidebar-active-bg);
+}
+
+#sidebar ul li.active a {
+    color: var(--sidebar-active-text);
+    background: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+/* Content Area */
+#content {
+    width: 100%;
+    min-height: 100vh;
+    transition: all var(--transition-speed);
+    display: flex;
+    flex-direction: column;
+}
+
+.top-navbar {
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 30px;
+    transition: background-color var(--transition-speed), border-color var(--transition-speed);
+}
+
+.main-content {
+    padding: 30px;
+    flex: 1;
+}
+
+/* Custom Cards */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease, box-shadow var(--transition-speed), background-color var(--transition-speed), border-color var(--transition-speed);
+    margin-bottom: 24px;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--border-color);
+    padding: 18px 24px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.card-body {
+    padding: 24px;
+}
+
+/* Modern Input Controls */
+.form-label {
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    margin-bottom: 8px;
+}
+
+.form-control, .form-select {
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--input-bg);
+    border-color: var(--input-focus-border);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.form-control[readonly], .form-control:disabled {
+    background-color: rgba(0, 0, 0, 0.03);
+    opacity: 0.7;
+}
+
+/* Custom Buttons */
+.btn-primary {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    border-radius: var(--border-radius) !important;
+    padding: 10px 20px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: none !important;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+    background-color: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+    color: #121212 !important;
+    transform: translateY(-1px);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    border-radius: var(--border-radius) !important;
+    padding: 10px 20px;
+    font-weight: 600;
+}
+
+.btn-outline-primary:hover, .btn-outline-primary:focus, .btn-outline-primary:active {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: #ffffff !important;
+}
+
+/* Global Bootstrap Overrides to Eliminate Default Blue */
+.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+.text-primary {
+    color: var(--primary-color) !important;
+}
+.border-primary {
+    border-color: var(--primary-color) !important;
+}
+.badge.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+.link-primary {
+    color: var(--primary-color) !important;
+}
+.list-group-item.active {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+.nav-pills .nav-link.active {
+    background-color: var(--primary-color) !important;
+}
+.page-link {
+    color: var(--primary-color) !important;
+}
+.page-item.active .page-link {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.btn-check:checked + .btn-outline-primary,
+.btn-check:active + .btn-outline-primary,
+.btn-outline-primary:active,
+.btn-outline-primary.active,
+.btn-outline-primary.dropdown-toggle.show {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: #ffffff !important;
+}
+
+.btn-check:checked + .btn-primary,
+.btn-check:active + .btn-primary,
+.btn-primary:active,
+.btn-primary.active {
+    background-color: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+    color: #ffffff !important;
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle-btn:hover {
+    background-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+/* Custom Tables */
+.table {
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.table th {
+    background-color: rgba(0, 0, 0, 0.02);
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-bottom-width: 1px;
+}
+
+[data-theme="dark"] .table th {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Loader Styles */
+#loader-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(95, 73, 39);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s ease;
+}
+
+.cup-loader-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.coffee-cup {
+    width: 80px;
+    height: 70px;
+    border: 5px solid #ffffff;
+    border-top: 2px solid transparent;
+    border-radius: 0 0 35px 35px;
+    position: relative;
+    background-color: transparent;
+    box-sizing: border-box;
+}
+
+/* Cup Handle */
+.coffee-cup::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: -25px;
+    width: 20px;
+    height: 35px;
+    border: 5px solid #ffffff;
+    border-left: none;
+    border-radius: 0 20px 20px 0;
+}
+
+.cup-liquid-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0 0 30px 30px;
+    overflow: hidden;
+}
+
+/* Liquid Container */
+.coffee-liquid {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background-color: #8c765c; /* Gold/Bronze theme coffee color */
+    animation: fillCup 3s ease-in-out infinite alternate;
+}
+
+/* Wave effect inside liquid */
+.coffee-liquid::before {
+    content: '';
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    background-color: rgb(95, 73, 39); /* Matches wrapper background color */
+    border-radius: 36%;
+    bottom: 85%; /* Always positioned relative to the top of the liquid */
+    left: -40px;
+    animation: wave 4s linear infinite;
+}
+
+@keyframes fillCup {
+    0% {
+        height: 0%;
+    }
+    100% {
+        height: 98%;
+    }
+}
+
+@keyframes wave {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.loader-text {
+    color: #ffffff;
+    margin-top: 20px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    animation: pulseText 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseText {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* Loader Bottom Progress UI */
+.loader-progress-bar-container {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    width: calc(100% - 220px);
+    height: 6px;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.loader-progress-bar {
+    height: 100%;
+    width: 0%;
+    background-color: #8c765c; /* Luxury Gold/Bronze accent line */
+    transition: width 0.05s linear;
+}
+
+.loader-progress-text-container {
+    position: absolute;
+    bottom: 25px;
+    right: 40px;
+    font-family: 'Bebas Neue', sans-serif !important;
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+/* Badge variations */
+.badge {
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-weight: 500;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    #sidebar {
+        margin-left: -260px;
+    }
+    #sidebar.active {
+        margin-left: 0;
+    }
+    #sidebarCollapse span {
+        display: none;
+    }
+}
+
+@media (min-width: 769px) {
+    #sidebar.active {
+        margin-left: -260px;
+    }
+}
+
+/* Exclusive Dark Mode - Color Overrides */
+.text-dark {
+    color: var(--text-primary) !important;
+}
+.text-black {
+    color: var(--text-primary) !important;
+}
+.bg-white {
+    background-color: var(--bg-secondary) !important;
+}
+.bg-light {
+    background-color: var(--bg-primary) !important;
+}
+.card {
+    background-color: var(--card-bg) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+.table {
+    --bs-table-bg: transparent !important;
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.05) !important;
+    color: var(--text-primary) !important;
+}
+.table td, .table th {
+    background-color: transparent !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Category Button Text Color Fix */
+.btn-primary.active, .btn-primary:active {
+    color: #121212 !important; /* Force black text on white background active buttons */
+}
+
+/* Sleek Luxury Search Group UI */
+.search-group {
+    border-radius: 0 !important;
+    background-color: #121212 !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    width: 280px !important;
+    transition: border-color 0.3s ease;
+}
+
+.search-group:focus-within {
+    border-color: #8c765c !important;
+}
+
+.search-group .input-group-text {
+    background-color: transparent !important;
+    border: none !important;
+    color: #888888 !important;
+    padding-right: 0 !important;
+    border-radius: 0 !important;
+}
+
+.search-group .form-control {
+    background-color: transparent !important;
+    border: none !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    font-size: 0.9rem;
+    padding-left: 10px !important;
+    border-radius: 0 !important;
+}
+
+.search-group .form-control::placeholder {
+    color: #666666 !important;
+}
+
+/* SweetAlert2 Theme Custom Overrides - Luxury Dark */
+.swal2-popup {
+    background-color: #121212 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 0px !important;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5) !important;
+}
+
+.swal2-title {
+    font-family: 'Bebas Neue', sans-serif !important;
+    font-size: 2.5rem !important;
+    letter-spacing: 1px !important;
+    color: #ffffff !important;
+    text-transform: uppercase !important;
+}
+
+.swal2-html-container {
+    font-family: 'Outfit', sans-serif !important;
+    color: #b5b5b5 !important;
+    font-size: 0.95rem !important;
+}
+
+.swal2-actions {
+    margin-top: 20px !important;
+}
+
+.swal2-confirm.swal2-styled {
+    background-color: #8c765c !important; /* Gold/Bronze accent */
+    color: #ffffff !important;
+    border-radius: 0px !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    padding: 10px 24px !important;
+    border: none !important;
+    box-shadow: none !important;
+    transition: background-color 0.2s ease;
+}
+
+.swal2-confirm.swal2-styled:hover {
+    background-color: #a38d72 !important;
+}
+
+.swal2-cancel.swal2-styled {
+    background-color: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    border-radius: 0px !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    padding: 10px 24px !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease;
+}
+
+.swal2-cancel.swal2-styled:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Success Checkmark customization */
+.swal2-icon.swal2-success {
+    border-color: #8c765c !important;
+}
+
+.swal2-icon.swal2-success [class^='swal2-success-line'] {
+    background-color: #8c765c !important;
+}
+
+.swal2-icon.swal2-success .swal2-success-ring {
+    border: 4px solid rgba(140, 118, 92, 0.3) !important;
+}
+
+.swal2-icon.swal2-error {
+    border-color: #ef4444 !important;
+}
+
+.swal2-icon.swal2-error [class^='swal2-x-mark-line'] {
+    background-color: #ef4444 !important;
+}
+
+/* Sleek Dropdown Menus - Exclusive Dark Mode */
+.dropdown-menu {
+    background-color: #181818 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 0px !important;
+    padding: 5px 0 !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4) !important;
+}
+
+.dropdown-item {
+    color: #ffffff !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 0.85rem !important;
+    padding: 10px 20px !important;
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover, .dropdown-item:focus {
+    background-color: #8c765c !important; /* Bronze Hover background */
+    color: #ffffff !important;
+}
+
+.dropdown-item i {
+    width: 16px;
+    text-align: center;
+}
+
+/* Force sharp rectangular badges across application */
+.badge {
+    border-radius: 0px !important;
+}
+
+/* Ensure active dropdowns stack on top of neighboring columns/cards */
+.dropdown-menu {
+    z-index: 99999 !important;
+}
+
+.col:has(.dropdown-menu.show),
+.card:has(.dropdown-menu.show),
+.col:focus-within,
+.card:focus-within {
+    z-index: 1000 !important;
+    position: relative !important;
+}
+
+/* Animated Hot Coffee Cup Logo */
+.logo-steam-cup {
+    width: 24px;
+    height: 24px;
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+.logo-cup {
+    width: 18px;
+    height: 14px;
+    border: 2px solid var(--primary-color, #8c765c);
+    border-radius: 0 0 7px 7px;
+    position: absolute;
+    bottom: 2px;
+    left: 1px;
+    background-color: transparent;
+}
+
+.logo-handle {
+    width: 6px;
+    height: 8px;
+    border: 2px solid var(--primary-color, #8c765c);
+    border-left: none;
+    border-radius: 0 4px 4px 0;
+    position: absolute;
+    top: 1px;
+    right: -6px;
+}
+
+/* Steam Waves */
+.steam-container {
+    position: absolute;
+    top: -5px;
+    left: 3px;
+    width: 14px;
+    height: 10px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.steam-line {
+    width: 2px;
+    height: 7px;
+    background-color: var(--primary-color, #8c765c);
+    border-radius: 2px;
+    opacity: 0;
+    animation: steamRise 1.8s infinite linear;
+}
+
+.steam-2 {
+    animation-delay: 0.6s;
+}
+
+.steam-3 {
+    animation-delay: 1.2s;
+}
+
+@keyframes steamRise {
+    0% {
+        transform: translateY(4px) scaleY(0.4);
+        opacity: 0;
+    }
+    50% {
+        transform: translateY(0) scaleY(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-4px) scaleY(0.4);
+        opacity: 0;
+    }
+}
+
+/* Premium Bootstrap Modal Theme - Luxury Dark */
+.modal-content {
+    background-color: #121212 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 0px !important;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5) !important;
+    color: var(--text-primary) !important;
+}
+
+.modal-header {
+    background-color: #080808 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 0px !important;
+    padding: 20px 24px !important;
+}
+
+.modal-title {
+    font-family: 'Bebas Neue', sans-serif !important;
+    font-size: 1.75rem !important;
+    letter-spacing: 1px !important;
+    color: #ffffff !important;
+    text-transform: uppercase !important;
+}
+
+.modal-header .btn-close {
+    filter: invert(1) grayscale(1) brightness(2) !important; /* Force close button to white */
+    opacity: 0.8;
+}
+
+.modal-body {
+    background-color: #121212 !important;
+    color: var(--text-primary) !important;
+    padding: 24px !important;
+}
+
+.modal-body label {
+    color: #ffffff !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 500 !important;
+    font-size: 0.85rem !important;
+}
+
+.modal-footer {
+    background-color: #080808 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 0px !important;
+    padding: 20px 24px !important;
+}
+
+/* Sharp inputs inside modals */
+.modal .form-control,
+.modal .form-select {
+    border-radius: 0px !important;
+    background-color: #181818 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+}
+
+.modal .form-control:focus,
+.modal .form-select:focus {
+    border-color: #8c765c !important;
+    box-shadow: none !important;
+}
+
+/* Modal Buttons Override */
+.modal .btn {
+    border-radius: 0px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    padding: 10px 24px !important;
+}
+
+.modal .btn-primary {
+    background-color: #8c765c !important;
+    border-color: #8c765c !important;
+    color: #ffffff !important;
+}
+
+.modal .btn-primary:hover {
+    background-color: #a38d72 !important;
+    border-color: #a38d72 !important;
+}
+
+.modal .btn-outline-secondary {
+    background-color: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+}
+
+.modal .btn-outline-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* File Input Custom styling for modals */
+.modal input[type="file"]::file-selector-button {
+    background-color: #121212 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 0px !important;
+    padding: 4px 12px !important;
+    margin-right: 12px !important;
+    transition: all 0.2s ease;
+}
+
+.modal input[type="file"]::file-selector-button:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Global text-muted color override for readability in dark mode */
+.text-muted {
+    color: #a0a0a0 !important;
+}
+
+/* Sleek List Group Overrides - Luxury Dark Mode */
+.list-group-item {
+    background-color: #121212 !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 0.9rem !important;
+    transition: all 0.2s ease;
+}
+
+.list-group-item-action:hover, 
+.list-group-item-action:focus {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: #ffffff !important;
+}
+
+.list-group-item.active {
+    background-color: #8c765c !important; /* Gold/Bronze active background */
+    border-color: #8c765c !important;
+    color: #ffffff !important;
+}
